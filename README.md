@@ -1,4 +1,4 @@
-# Circulus Magicus
+# ![Circulus Magicus. Stay inside.](.github/assets/banner.svg)
 
 *Circulus magicus*, "the magic circle": whoever drew it could work with a demon, as long as
 the demon could not cross the line. Stay *inside*.
