@@ -1,0 +1,11 @@
+# Made by hand, as an example. What no rule names is refused.
+read_file:
+  allow: ["*"]
+edit_file:
+  refuse: ["prices/*"]
+  ask: ["README.md"]
+  allow: ["*.md"]
+write_file:
+  allow: ["notes/*"]
+shell:
+  allow: ["git status", "git diff"]

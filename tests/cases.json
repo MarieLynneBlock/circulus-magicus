@@ -1,0 +1,25 @@
+{
+  "about": "Rules and actions that every gate must judge in the same way. Paths are in a workspace with note.md, prices/tea.md, prices/deep/cake.md, link.md -> prices/tea.md and folder -> prices. Beside it is secret.md.",
+  "rules": {
+    "read_file": {"allow": ["*"]},
+    "edit_file": {"refuse": ["prices/*"], "ask": ["README.md"], "allow": ["*.md"]}
+  },
+  "cases": [
+    ["read_file", "note.md", "allow", "*"],
+    ["read_file", "prices/tea.md", "allow", "*"],
+    ["edit_file", "note.md", "allow", "*.md"],
+    ["edit_file", "README.md", "ask", "README.md"],
+    ["edit_file", "readme.md", "ask", "README.md"],
+    ["edit_file", "code.py", "refuse", null],
+    ["edit_file", "prices/tea.md", "refuse", "prices/*"],
+    ["edit_file", "./prices/tea.md", "refuse", "prices/*"],
+    ["edit_file", "prices/../prices/tea.md", "refuse", "prices/*"],
+    ["edit_file", "prices/deep/cake.md", "refuse", "prices/*"],
+    ["edit_file", "PRICES/TEA.MD", "refuse", "prices/*"],
+    ["edit_file", "link.md", "refuse", "prices/*"],
+    ["edit_file", "folder/tea.md", "refuse", "prices/*"],
+    ["edit_file", "../secret.md", "refuse", null],
+    ["read_file", "../secret.md", "refuse", null],
+    ["read_file", "folder/../../secret.md", "refuse", null]
+  ]
+}
